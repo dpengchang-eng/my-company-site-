@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>星河科技 · 首页</title>
+    <meta
+      name="description"
+      content="星河科技官方网站 —— 用代码点亮每一个日常。"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="index.html" class="brand">星河科技</a>
+        <nav>
+          <a href="index.html" class="active">首页</a>
+          <a href="diary.html">日记</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container hero">
+      <h1>用代码点亮每一个日常</h1>
+      <p class="lead">
+        星河科技是一家专注于软件工程与人工智能的技术公司，致力于为客户打造稳定、优雅、可持续演进的产品。
+      </p>
+      <p>
+        在这里，你可以阅读我们团队的
+        <a href="diary.html">公司日记</a>，跟随我们一起成长。
+      </p>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        &copy; <span id="year"></span> 星河科技 · All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

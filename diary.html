@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>星河科技 · 日记</title>
+    <meta name="description" content="星河科技公司日记 —— 记录团队的每一天。" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="index.html" class="brand">星河科技</a>
+        <nav>
+          <a href="index.html">首页</a>
+          <a href="diary.html" class="active">日记</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1>公司日记</h1>
+      <p class="lead">
+        这里记录着星河科技每一天的思考、实践与成长。按时间倒序呈现。
+      </p>
+
+      <div id="diary-list" class="diary-list">
+        <p class="loading">正在加载日记…</p>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        &copy; <span id="year"></span> 星河科技 · All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="js/diary.js"></script>
+  </body>
+</html>
