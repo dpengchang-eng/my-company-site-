@@ -1,0 +1,205 @@
+/* Fruit Box Game Styles */
+
+.game-container h1 {
+  margin-top: 32px;
+  font-size: 28px;
+}
+
+.game-hud {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+  padding: 14px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.hud-label {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.hud-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+}
+
+#timer.warning {
+  color: #e74c3c;
+}
+
+.btn-game {
+  padding: 8px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-game:hover {
+  background: #2563eb;
+}
+
+/* Game Board */
+.game-board-wrapper {
+  position: relative;
+  margin: 0 auto 40px;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: #fefefe;
+  box-shadow: var(--shadow);
+}
+
+.game-board {
+  display: grid;
+  gap: 0;
+  padding: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.apple-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: pointer;
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.apple-cell.removed {
+  opacity: 0;
+  transform: scale(0.3);
+  pointer-events: none;
+}
+
+.apple-cell.selected {
+  filter: brightness(1.15);
+}
+
+.apple-cell .apple-img {
+  position: absolute;
+  inset: 6%;
+  z-index: 0;
+}
+
+.apple-cell .apple-num {
+  position: relative;
+  z-index: 1;
+  font-size: 16px;
+  font-weight: 800;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  pointer-events: none;
+}
+
+/* Selection box */
+.selection-box {
+  position: absolute;
+  border: 2px dashed var(--accent);
+  background: rgba(58, 122, 254, 0.1);
+  z-index: 5;
+  pointer-events: none;
+  display: none;
+  border-radius: 4px;
+}
+
+/* Overlay */
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius);
+}
+
+.game-overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  text-align: center;
+}
+
+.overlay-content p {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--fg);
+  margin: 0;
+}
+
+.overlay-content .final-score {
+  font-size: 48px;
+  color: var(--accent);
+  margin: 8px 0;
+}
+
+/* Sum feedback */
+.sum-feedback {
+  position: fixed;
+  z-index: 100;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 16px;
+  font-weight: 700;
+  pointer-events: none;
+  animation: sumPop 0.6s ease forwards;
+  white-space: nowrap;
+}
+
+.sum-feedback.success {
+  background: #27ae60;
+  color: #fff;
+}
+
+.sum-feedback.fail {
+  background: #e74c3c;
+  color: #fff;
+}
+
+@keyframes sumPop {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  70% { opacity: 1; transform: translateY(-20px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-40px) scale(0.9); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .game-hud {
+    gap: 12px;
+    padding: 10px 14px;
+  }
+  .hud-value {
+    font-size: 22px;
+  }
+  .apple-cell .apple-num {
+    font-size: 12px;
+  }
+}

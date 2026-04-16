@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>星河科技 · 苹果游戏</title>
+    <meta name="description" content="Fruit Box 苹果消除游戏 —— 框选数字之和为10的苹果！" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/game.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav">
+        <a href="index.html" class="brand">星河科技</a>
+        <nav>
+          <a href="index.html">首页</a>
+          <a href="diary.html">日记</a>
+          <a href="game.html" class="active">游戏</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container game-container">
+      <h1>苹果消除游戏</h1>
+      <p class="lead">用鼠标框选苹果，使选中的数字之和等于 <strong>10</strong>，即可消除！尽可能多地消除苹果吧。</p>
+
+      <div class="game-hud">
+        <div class="hud-item">
+          <span class="hud-label">得分</span>
+          <span class="hud-value" id="score">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">剩余</span>
+          <span class="hud-value" id="remaining">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">时间</span>
+          <span class="hud-value" id="timer">120</span>
+        </div>
+        <div class="hud-item">
+          <button id="btn-start" class="btn-game">开始游戏</button>
+          <button id="btn-restart" class="btn-game" style="display:none">重新开始</button>
+        </div>
+      </div>
+
+      <div id="game-board-wrapper" class="game-board-wrapper">
+        <div id="game-board" class="game-board"></div>
+        <div id="selection-box" class="selection-box"></div>
+        <div id="game-overlay" class="game-overlay">
+          <div class="overlay-content">
+            <p id="overlay-message">点击「开始游戏」</p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        &copy; <span id="year"></span> 星河科技 · All rights reserved.
+      </div>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+    <script src="js/game.js"></script>
+  </body>
+</html>
